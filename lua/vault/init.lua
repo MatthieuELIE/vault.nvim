@@ -10,7 +10,6 @@ M.setup = function(opts)
     vim.api.nvim_create_user_command('VaultToggleTodo', M.toggle_todo, { force = true })
     vim.api.nvim_create_user_command('VaultQuickAddTodo', M.quick_add_todo, { force = true })
     vim.api.nvim_create_user_command('VaultToggleCheckbox', M.toggle_checkbox, { force = true })
-    vim.api.nvim_create_user_command('VaultArchiveTodos', M.archive_todos, { force = true })
     vim.api.nvim_create_user_command('VaultToggleDiary', function(o)
         M.toggle_diary(o.args)
     end, { force = true, nargs = '?' })
@@ -68,14 +67,12 @@ M.setup = function(opts)
 
     local buffer_local_keys = vim.tbl_extend('force', {
         toggle_checkbox = '<leader>vc',
-        archive_todos = '<leader>va',
     }, key_overrides)
 
     local buffer_local_keymap_specs = {
         { name = 'toggle_checkbox', fn = M.toggle_checkbox, desc = 'Toggle markdown checkbox' },
-        { name = 'archive_todos', fn = M.archive_todos, desc = 'Archive checked todos' },
     }
-    if buffer_local_keys.toggle_checkbox or buffer_local_keys.archive_todos then
+    if buffer_local_keys.toggle_checkbox then
         vim.api.nvim_create_autocmd('BufEnter', {
             pattern = config.state.vault_path .. '/*/todos.md',
             callback = function(args)

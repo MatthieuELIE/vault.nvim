@@ -58,15 +58,14 @@ local function apply_template_to_buffer(note_type)
     vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.fn.readfile(template_path))
 end
 
-M.try_save = function(bufnr, context)
+M.try_save = function(bufnr)
     local name = vim.api.nvim_buf_get_name(bufnr)
     vim.api.nvim_buf_call(bufnr, function()
         vim.cmd('silent! write')
     end)
 
     if vim.bo[bufnr].modified then
-        local suffix = context and (', ' .. context) or ''
-        vim.notify('vault.nvim: could not save ' .. vim.fn.fnamemodify(name, ':t') .. suffix, vim.log.levels.WARN)
+        vim.notify('vault.nvim: could not save ' .. vim.fn.fnamemodify(name, ':t'), vim.log.levels.WARN)
         return false
     end
 

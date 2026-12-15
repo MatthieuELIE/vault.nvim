@@ -6,7 +6,6 @@ A lightweight, project-specific task manager and diary plugin for Neovim.
 
 - Toggle project-specific Markdown TODO list.
 - Quickly append a todo to the current project's `todos.md` via a prompt, without opening the buffer.
-- Archive checked todos out of `todos.md` into a per-project `archive.md`, grouped by day.
 - Open today's diary note (`daily/YYYY/MM/DD-MM-YYYY.md`).
 - Navigate to the previous/next diary day, or jump to an arbitrary date via a prompt.
 - Search the whole vault, or scope to just todos or diary notes, using Telescope if installed, falling back to the quickfix list otherwise.
@@ -53,7 +52,7 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim) — add this spec to the l
 }
 ```
 
-`VaultToggleCheckbox`/`VaultArchiveTodos` aren't listed above: they're bound
+`VaultToggleCheckbox` isn't listed above: it's bound
 automatically inside `todos.md` buffers, see `keys` below.
 
 Using [vim.pack](https://neovim.io/doc/user/pack.html) (built into Neovim >= 0.12, no plugin manager needed) — drop this straight into `init.lua`:
@@ -98,8 +97,8 @@ opts = {
     -- touch your keymaps, only the `:Vault*` commands are available.
     -- `keys = true` enables the defaults below as-is; pass a table instead
     -- to override individual entries (the rest still fall back to their
-    -- default). `toggle_checkbox`/`archive_todos` are buffer-local (only
-    -- active inside vault todos.md buffers) and stay on regardless of
+    -- default). `toggle_checkbox` is buffer-local (only
+    -- active inside vault todos.md buffers) and stays on regardless of
     -- `keys`, but can still be remapped/disabled through this same table.
     keys = true, -- or e.g. { toggle_todo = '<leader>x', search = false }
 
@@ -107,7 +106,6 @@ opts = {
     --     toggle_todo     = '<leader>vt',
     --     quick_add_todo  = '<leader>vi',
     --     toggle_checkbox = '<leader>vc',
-    --     archive_todos   = '<leader>va',
     --     toggle_diary    = '<leader>vd',
     --     diary_next      = '<leader>vn',
     --     diary_prev      = '<leader>vp',
